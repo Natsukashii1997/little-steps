@@ -1,0 +1,33 @@
+{
+  "说明": [
+    "推送前检查的实现在 agent-kit git-hooks/（写法见那里的 config.mjs），本仓库只写和默认值不同的地方（2026-12-12 从本仓库自己的 scripts/check-rules.mjs 副本迁来，#12）。",
+    "推送前先构建再跑 Node 测试（构建含 tsc，约 5 秒；站点 worker 的用例要读构建产物），和迁移前一样；端到端 npx playwright test 要装浏览器、较慢，合并前在干净 worktree 跑。",
+    "规则检查多扫 worker、miniapp；依赖白名单是 2026-11-07 补铺骨架时项目已有的依赖，和迁移前一样。",
+    "关掉「只做电脑版」（desktop）：本项目是手机应用原型，AGENTS.md 开篇写明是 Mobile Prototype，界面本来就按手机做。"
+  ],
+  "prePushTests": "npm run build && node --test tests/*.test.mjs",
+  "checkRules": {
+    "scan": ["src", "server", "worker", "miniapp"],
+    "allowedDeps": [
+      "@fontsource/gaegu",
+      "@fontsource/roboto",
+      "@fontsource/zcool-kuaile",
+      "@playwright/test",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-dropdown-menu",
+      "@radix-ui/react-icons",
+      "@types/react",
+      "@types/react-dom",
+      "@use-gesture/react",
+      "@vitejs/plugin-react",
+      "idb",
+      "motion",
+      "react",
+      "react-dom",
+      "recharts",
+      "typescript",
+      "vite"
+    ],
+    "off": ["desktop"]
+  }
+}
